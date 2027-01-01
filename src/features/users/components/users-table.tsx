@@ -1,3 +1,6 @@
+import { Trash2 } from "lucide-react";
+import { useConfirm } from "react-async-confirm";
+import { toast } from "sonner";
 import { AsyncState } from "@/components/ui/async-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,7 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useUsers } from "../hooks/use-users";
-import type { UserStatus } from "../types/users.responses";
+import type { UserListItem, UserStatus } from "../types/users.responses";
 
 const statusVariant: Record<UserStatus, "default" | "secondary" | "destructive"> = {
   active: "default",
@@ -31,6 +34,23 @@ function UsersSkeleton() {
 
 export function UsersTable() {
   const { data, isLoading, isError, refetch } = useUsers();
+  const confirm = useConfirm();
+
+  async function handleDelete(user: UserListItem) {
+    const result = await confirm({
+      title: `Delete ${user.name}?`,
+      description: "This action cannot be undone.",
+      confirmText: "Delete",
+      cancelText: "Cancel",
+      styles: { confirmButton: { backgroundColor: "var(--destructive)" } },
+    });
+
+    if (result.confirmed) {
+      // Demo only — there is no delete endpoint yet. In a real feature, run
+      // the delete mutation here (plus query invalidation) instead of toasting.
+      toast.success(`${user.name} would be deleted (demo)`);
+    }
+  }
 
   return (
     <AsyncState
@@ -52,6 +72,7 @@ export function UsersTable() {
             <TableHead>Email</TableHead>
             <TableHead>Role</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -64,6 +85,18 @@ export function UsersTable() {
                 <Badge variant={statusVariant[user.status]} className="capitalize">
                   {user.status}
                 </Badge>
+              </TableCell>
+              <TableCell className="text-right">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-destructive hover:text-destructive"
+                  onClick={() => handleDelete(user)}
+                  aria-label={`Delete ${user.name}`}
+                >
+                  <Trash2 className="size-4" />
+                  Delete
+                </Button>
               </TableCell>
             </TableRow>
           ))}

@@ -19,7 +19,8 @@ It runs out of the box against a **built-in mock API** — no backend required.
 | UI             | shadcn/ui components on Tailwind CSS v4 (design tokens in `src/index.css`) |
 | State          | Zustand (placeholder auth store)                                           |
 | Toasts / theme | sonner + next-themes (light/dark)                                          |
-| Quality        | ESLint 9 flat config + Prettier + Husky + lint-staged + Vitest             |
+| Confirmations  | react-async-confirm (`await confirm(...)`, themed via design tokens)       |
+| Quality        | ESLint 10 flat config + Prettier + Husky + lint-staged + Vitest            |
 
 ## Quick start
 
@@ -109,6 +110,9 @@ src/
 - **Errors** — API `code`s map to messages in `ERROR_CODE_MESSAGES` (keep that map in
   sync with your API's error codes); use `onError` as mutation `onError`.
 - **Buttons** — `Button` / `LoadingButton` from `@/components/ui`, never native `<button>`.
+- **Confirmations** — `const confirm = useConfirm()` + `await confirm({ title, description })`
+  from `react-async-confirm` (provider is wired in `AppProviders`); narrow on
+  `result.confirmed`. See the demo delete action in `users-table.tsx` — never `window.confirm`.
 - **Auth** — `AuthGuard` + placeholder store; swap the store bodies for real API calls.
 
 Full detail lives in [AGENTS.md](./AGENTS.md).

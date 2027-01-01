@@ -1,12 +1,17 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import { AppLayout } from "@/components/app-layout";
 import { AuthGuard } from "@/components/auth-guard";
-import AboutPage from "@/pages/about";
-import DashboardPage from "@/pages/dashboard";
-import HomePage from "@/pages/home";
-import LoginPage from "@/pages/login";
-import NotFoundPage from "@/pages/not-found";
 import RouteErrorPage from "@/pages/route-error";
+
+// Route-level code splitting: only the layout shell and the error page load
+// eagerly; each page ships as its own chunk (see the Suspense boundary in
+// AppLayout around <Outlet />).
+const AboutPage = lazy(() => import("@/pages/about"));
+const DashboardPage = lazy(() => import("@/pages/dashboard"));
+const HomePage = lazy(() => import("@/pages/home"));
+const LoginPage = lazy(() => import("@/pages/login"));
+const NotFoundPage = lazy(() => import("@/pages/not-found"));
 
 export const router = createBrowserRouter([
   {

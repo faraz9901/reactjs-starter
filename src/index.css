@@ -128,3 +128,52 @@
     @apply font-sans;
   }
 }
+
+/* react-async-confirm: map its bundled rc-* classes onto the shadcn design
+   tokens so the dialog follows light/dark themes instead of the package's
+   fixed light styling. The `body` prefix raises specificity so these win
+   over the package's runtime-injected <style> regardless of load order. */
+body .rc-overlay {
+  background-color: color-mix(in oklch, var(--foreground) 40%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+body .rc-dialog {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 10px 15px -3px oklch(0 0 0 / 10%),
+    0 4px 6px -4px oklch(0 0 0 / 10%);
+}
+
+body .rc-title {
+  color: var(--foreground);
+}
+
+body .rc-description {
+  color: var(--muted-foreground);
+}
+
+body .rc-confirm-button {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: calc(var(--radius-lg) - 2px);
+}
+
+body .rc-confirm-button:hover {
+  background-color: color-mix(in oklch, var(--primary) 90%, transparent);
+}
+
+body .rc-cancel-button {
+  background-color: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius-lg) - 2px);
+}
+
+body .rc-cancel-button:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}

@@ -236,6 +236,29 @@ branch offers the retry (never the empty branch).
 </AsyncState>
 ```
 
+## Confirmations
+
+Use `react-async-confirm` — never `window.confirm`. `ConfirmProvider` is wired
+once in `AppProviders`; call the hook anywhere inside it:
+
+```tsx
+const confirm = useConfirm();
+const result = await confirm({
+  title: "Delete item?",
+  description: "This action cannot be undone.",
+  confirmText: "Delete",
+});
+if (result.confirmed) {
+  // run the mutation
+}
+// otherwise result.cancelled is "cancel-button" | "escape-key" | "outside-click" | "provider-unmounted"
+```
+
+Its dialogs are themed onto the design tokens via the `.rc-*` rules at the
+bottom of `src/index.css` (both themes). For a destructive confirm, the demo in
+`features/users/components/users-table.tsx` passes
+`styles: { confirmButton: { backgroundColor: "var(--destructive)" } }`.
+
 ## Toast notifications
 
 ```ts

@@ -1,8 +1,10 @@
 import { LogOut, LayoutDashboard } from "lucide-react";
+import { Suspense } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useAuth, useSignOut } from "@/features/auth";
 import { ROUTES } from "@/lib/constants/routes";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -65,7 +67,16 @@ export function AppLayout() {
       </header>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="space-y-4" aria-label="Loading page">
+              <Skeleton className="h-9 w-1/3" />
+              <Skeleton className="h-32 w-full" />
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t py-4">
